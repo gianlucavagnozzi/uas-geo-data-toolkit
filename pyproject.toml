@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "uas-geo-data-toolkit"
-version = "0.1.0"
-description = "A small, dependency-free GeoJSON validator and JSON reporting CLI for UAS data workflows."
+version = "0.3.0"
+description = "Dependency-free GeoJSON validation, KML conversion, and geozone snapshot comparison for UAS data workflows."
 readme = "README.md"
 requires-python = ">=3.10"
 license = {file = "LICENSE"}
@@ -24,6 +24,8 @@ classifiers = [
 
 [project.scripts]
 uas-geo-validate = "uas_geo_data_toolkit.cli:main"
+uas-kml-to-geojson = "uas_geo_data_toolkit.cli:kml_main"
+uas-geozone-diff = "uas_geo_data_toolkit.cli:geozone_diff_main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
