@@ -2,7 +2,7 @@
 
 A small, dependency-free Python command-line tool and library for checking common GeoJSON structure and coordinate errors in UAS data workflows. It runs locally and emits a machine-readable JSON report.
 
-**Status:** early development (`0.1.0`). This project is not an ED-318 implementation and makes no claim of ED-318 conformity.
+**Status:** early development (0.1.0). This project is not an ED-318 implementation and makes no claim of ED-318 conformity.
 
 ## Requirements
 
@@ -11,26 +11,26 @@ A small, dependency-free Python command-line tool and library for checking commo
 
 ## Install and use
 
-```sh
+\`\`\`sh
 python -m pip install .
 uas-geo-validate flight-area.geojson
-```
+\`\`\`
 
-The command prints a JSON report. Exit codes: `0` means no errors, `1` means invalid GeoJSON, and `2` means the report could not be written. Warnings do not make a document invalid.
+The command prints a JSON report. Exit codes: \`0\` means no errors, \`1\` means invalid GeoJSON, and \`2\` means the report could not be written. Warnings do not make a document invalid.
 
-```sh
+\`\`\`sh
 uas-geo-validate flight-area.geojson --report report.json
 cat flight-area.geojson | uas-geo-validate -
-```
+\`\`\`
 
 The library API is also available:
 
-```python
+\`\`\`python
 from uas_geo_data_toolkit import validate_file
 
 report = validate_file("flight-area.geojson")
 print(report.valid, report.to_json())
-```
+\`\`\`
 
 ## What is checked
 
@@ -44,9 +44,10 @@ This is a structural and coordinate sanity checker. It does not check every RFC 
 
 ## Development
 
-```sh
+\`\`\`sh
+python -m pip install -e .
 python -m unittest discover -s tests -v
-```
+\`\`\`
 
 GitHub Actions runs the test suite on Python 3.10–3.13. Contributions and bug reports are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
 
