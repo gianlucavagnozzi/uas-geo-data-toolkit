@@ -8,7 +8,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 
 @dataclass(frozen=True)
@@ -177,13 +177,20 @@ class _Validator:
             self.warning(f"{path}.properties", "properties member is missing; RFC 7946 expects an object or null")
         elif feature["properties"] is not None and not isinstance(feature["properties"], dict):
             self.error(f"{path}.properties", "properties must be an object or null")
-        if "id" in feature and (isinstance(feature["id"], bool) or not isinstance(feature["id"], (str, int, float))):
+        if "id" in feature and (
+            not isinstance(feature["id"], str)
+            and (isinstance(feature["id"], bool) or not _is_number(feature["id"]))
+        ):
             self.error(f"{path}.id", "feature id must be a string or number")
         self.check_bbox(feature, path)
 
 
 def _is_number(value: Any) -> bool:
-    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+    if isinstance(value, bool):
+        return False
+    if isinstance(value, int):
+        return True
+    return isinstance(value, float) and math.isfinite(value)
 
 
 def validate_data(data: Any, *, source: str = "<memory>") -> ValidationReport:
