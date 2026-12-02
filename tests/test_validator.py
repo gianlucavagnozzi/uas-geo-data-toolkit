@@ -43,6 +43,13 @@ class ValidatorTests(unittest.TestCase):
         report = validate_data({"type": "Feature", "geometry": None, "properties": {}, "id": True})
         self.assertFalse(report.valid)
 
+    def test_non_finite_feature_id_is_rejected(self):
+        self.assertFalse(validate_data({"type": "Feature", "geometry": None, "properties": {}, "id": math.nan}).valid)
+
+    def test_large_integer_does_not_crash_number_validation(self):
+        report = validate_data({"type": "Point", "coordinates": [10**400, 0]})
+        self.assertFalse(report.valid)
+
     def test_missing_properties_is_warning_only(self):
         report = validate_data({"type": "Feature", "geometry": None})
         self.assertTrue(report.valid)
